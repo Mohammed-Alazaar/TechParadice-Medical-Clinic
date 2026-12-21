@@ -12,7 +12,7 @@ export default function AccessibilityPage() {
       <h2>In the clinic</h2>
       <ul><li>Step-free entrance, lifts to every floor and accessible toilets</li><li>Hearing loop at reception</li><li>Sign-language and spoken-language interpreters on request</li><li>Assistance dogs welcome</li></ul>
       <h2>Feedback</h2>
-      <p>If anything on this site is hard to use, email <a href="mailto:hello@asterclinic.example" className="text-brand underline">hello@asterclinic.example</a> or call +90 312 555 0142. We aim to fix reported issues within 10 working days.</p>
+      <p>If anything on this site is hard to use, email <a href="mailto:hello@asterclinic.example" className="text-brand underline">hello@asterclinic.example</a> or call +90 000 000 00 00. We aim to fix reported issues within 10 working days.</p>
     </LegalPage>
   );
 }

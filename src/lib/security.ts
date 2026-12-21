@@ -47,9 +47,9 @@ export function hashIp(ip: string) {
   return createHash("sha256").update(`${process.env.SESSION_SECRET ?? ""}:${ip}`).digest("base64url").slice(0, 22);
 }
 
-export async function audit(event: string, ip: string, patientId?: string) {
+export async function audit(event: string, ip: string, patientId?: string, staffId?: string) {
   try {
-    await sql`INSERT INTO audit_log (event, patient_id, ip_hash) VALUES (${event}, ${patientId ?? null}, ${hashIp(ip)})`;
+    await sql`INSERT INTO audit_log (event, patient_id, staff_id, ip_hash) VALUES (${event}, ${patientId ?? null}, ${staffId ?? null}, ${hashIp(ip)})`;
   } catch {
     // Auditing must never break the user flow.
   }

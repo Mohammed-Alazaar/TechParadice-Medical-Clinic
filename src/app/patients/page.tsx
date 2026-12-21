@@ -48,10 +48,10 @@ export default function PatientsPage() {
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHead eyebrow="Getting here" title="In the heart of Çankaya." />
-            <address className="not-italic text-lg">{clinic.address.street}<br />{clinic.address.district}, {clinic.address.city} {clinic.address.postal}</address>
+            <address className="not-italic text-lg">{clinic.address.district}, {clinic.address.city}<br /><span className="text-sm text-mist">Placeholder location for this demo clinic</span></address>
             <ul className="mt-8 space-y-4 text-ink-soft">
-              <li className="flex gap-3"><TrainFront className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />Kızılay metro, 12 minutes on foot or 2 stops by bus</li>
-              <li className="flex gap-3"><Bus className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />Buses 185, 186 and 413 stop on Tunalı Hilmi</li>
+              <li className="flex gap-3"><TrainFront className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />Central Çankaya, close to metro and bus lines</li>
+              <li className="flex gap-3"><Bus className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />Several city bus routes stop nearby</li>
               <li className="flex gap-3"><SquareParking className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />Free underground patient parking, validate at reception</li>
             </ul>
           </div>

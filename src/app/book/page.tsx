@@ -23,7 +23,7 @@ export default async function BookPage({ searchParams }: PageProps<"/book">) {
         <ul className="mt-8 space-y-4 text-sm">
           <li className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><span><strong>Same-day slots</strong> in family medicine and pediatrics.</span></li>
           <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><span><strong>Your data is protected.</strong> Encrypted in transit, never shared, never used for marketing.</span></li>
-          <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><span>Prefer to talk? Call <a href="tel:+903125550142" className="font-semibold text-brand">+90 312 555 0142</a>.</span></li>
+          <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><span>Prefer to talk? Call <a href="tel:+900000000000" className="font-semibold text-brand">+90 000 000 00 00</a>.</span></li>
         </ul>
         <div className="mt-8 rounded-2xl border border-coral/30 bg-coral-soft p-5 text-sm text-[#7d2a1c]">
           <strong>Medical emergency?</strong> Don&apos;t book online. Call <a href="tel:112" className="font-bold underline">112</a> or go to the nearest emergency department.

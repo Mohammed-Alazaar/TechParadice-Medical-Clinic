@@ -14,7 +14,7 @@ import { isUniqueViolation, sql } from "@/lib/db";
 import { optionalSession } from "@/lib/session";
 import { doctors, getService } from "@/lib/data";
 
-const GENERIC_ERROR = "Something went wrong. Please try again or call us on +90 312 555 0142.";
+const GENERIC_ERROR = "Something went wrong. Please try again or call us on +90 000 000 00 00.";
 const BOT_SUCCESS: FormState = { status: "success", message: "Thank you. We'll be in touch shortly." };
 
 async function guard(form: FormData, bucket: string, limit: number, windowMs: number): Promise<FormState | null> {

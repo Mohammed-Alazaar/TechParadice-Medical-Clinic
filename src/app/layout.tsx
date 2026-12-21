@@ -52,10 +52,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             medicalSpecialty: ["PrimaryCare", "Cardiovascular", "Pediatric", "Dermatology", "Neurologic", "Gynecologic", "Dentistry"],
             address: {
               "@type": "PostalAddress",
-              streetAddress: clinic.address.street,
               addressLocality: clinic.address.city,
               addressRegion: clinic.address.district,
-              postalCode: clinic.address.postal,
               addressCountry: "TR",
             },
             openingHours: ["Mo-Fr 08:00-20:00", "Sa 09:00-17:00", "Su 10:00-16:00"],

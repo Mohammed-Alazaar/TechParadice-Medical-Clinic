@@ -66,7 +66,7 @@ export function Footer() {
           <address className="not-italic lg:col-span-2">
             <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-white">Visit</h2>
             <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex gap-2.5"><MapPin className="mt-1 h-4 w-4 shrink-0 text-mint" aria-hidden="true" />{clinic.address.street}, {clinic.address.district}, {clinic.address.city}</li>
+              <li className="flex gap-2.5"><MapPin className="mt-1 h-4 w-4 shrink-0 text-mint" aria-hidden="true" />{clinic.address.district}, {clinic.address.city} (demo location)</li>
               <li className="flex gap-2.5"><Phone className="mt-1 h-4 w-4 shrink-0 text-mint" aria-hidden="true" /><a href={clinic.phoneHref} className="hover:text-mint">{clinic.phone}</a></li>
               <li className="flex gap-2.5"><Mail className="mt-1 h-4 w-4 shrink-0 text-mint" aria-hidden="true" /><a href={`mailto:${clinic.email}`} className="hover:text-mint">{clinic.email}</a></li>
               <li className="flex gap-2.5"><Clock className="mt-1 h-4 w-4 shrink-0 text-mint" aria-hidden="true" />Mon–Fri 08–20 · Sat 09–17</li>

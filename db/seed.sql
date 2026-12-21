@@ -4,7 +4,7 @@ VALUES ('patient@asterclinic.example', '$2b$12$0gaR0HW8StcBQgNl1NDcXOZsWDgS5gQud
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO appointments (reference, patient_id, service_slug, doctor_slug, visit_type, starts_at, first_name, last_name, email, phone, birth_date, new_patient, status)
-SELECT r.ref, p.id, r.svc, r.doc, r.vt, r.ts::timestamptz, p.first_name, p.last_name, p.email, '+90 532 000 0000', p.birth_date, false, r.st
+SELECT r.ref, p.id, r.svc, r.doc, r.vt, r.ts::timestamptz, p.first_name, p.last_name, p.email, '+90 000 000 00 00', p.birth_date, false, r.st
 FROM patients p, (VALUES
   ('AST-DEMO-0001','family-medicine','elif-arslan','in-person','2027-01-08 10:30+03','confirmed'),
   ('AST-DEMO-0002','cardiology','murat-demir','video','2027-01-21 15:00+03','confirmed'),
@@ -29,3 +29,9 @@ SELECT p.id, r.* FROM patients p, (VALUES
   ('Cetirizine 10 mg','1 tablet as needed',1,'Dr. Elif Arslan','2027-05-01'::date)
 ) AS r WHERE p.email = 'patient@asterclinic.example'
 AND NOT EXISTS (SELECT 1 FROM prescriptions x WHERE x.patient_id = p.id);
+
+-- Demo staff. Doctor: elif.arslan@asterclinic.example / AsterDoctor!2026 · Admin: admin@asterclinic.example / AsterAdmin!2026
+INSERT INTO staff (email, password_hash, name, role, doctor_slug) VALUES
+  ('elif.arslan@asterclinic.example', '$2b$12$cKiNsNs5h7lKbsbSqY3VC.7LRnAJDuKoFe8hgxg7zZAjoQb.qYkqG', 'Dr. Elif Arslan', 'doctor', 'elif-arslan'),
+  ('admin@asterclinic.example', '$2b$12$WID1waDaZFEg6QP3H30Mo.AAx3gJLWXP0aZp03/z/l6Olxf9IZHEu', 'Clinic Administrator', 'admin', NULL)
+ON CONFLICT (email) DO NOTHING;

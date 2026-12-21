@@ -124,7 +124,7 @@ export function CtaBand() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/book" className="btn bg-mint text-ink hover:bg-white">Book an appointment</Link>
-            <a href="tel:+903125550142" className="btn border border-white/20 text-white hover:bg-white/10">Call +90 312 555 0142</a>
+            <a href="tel:+900000000000" className="btn border border-white/20 text-white hover:bg-white/10">Call +90 000 000 00 00</a>
           </div>
         </div>
       </div>

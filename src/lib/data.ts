@@ -7,16 +7,17 @@ export const clinic = {
   name: "Aster Medical Clinic",
   shortName: "Aster",
   tagline: "Unhurried care, from people who know your name.",
-  phone: "+90 312 555 0142",
-  phoneHref: "tel:+903125550142",
+  phone: "+90 000 000 00 00",
+  phoneHref: "tel:+900000000000",
   emergencyPhone: "112",
-  whatsapp: "+90 532 555 0142",
+  whatsapp: "+90 000 000 00 01",
   email: "hello@asterclinic.example",
   address: {
-    street: "Tunalı Hilmi Cd. No: 88",
+    // Placeholder location: no real street address for this demo clinic.
+    street: "",
     district: "Çankaya",
     city: "Ankara",
-    postal: "06680",
+    postal: "",
     country: "Türkiye",
   },
   hours: [
@@ -486,7 +487,7 @@ export const faqs = [
   {
     category: "Appointments",
     items: [
-      { q: "How do I book an appointment?", a: "Book online any time using our booking page, call us on +90 312 555 0142, or message us on WhatsApp. Online booking shows real-time availability for every doctor." },
+      { q: "How do I book an appointment?", a: "Book online any time using our booking page, call us on +90 000 000 00 00, or message us on WhatsApp. Online booking shows real-time availability for every doctor." },
       { q: "Can I get a same-day appointment?", a: "Yes. We keep same-day slots in family medicine and pediatrics every day. Book early in the morning for the best choice of times." },
       { q: "How do I cancel or reschedule?", a: "You can reschedule or cancel from the patient portal or by phone. Please give at least 12 hours' notice so we can offer the slot to someone else." },
       { q: "Do you offer video consultations?", a: "Yes. Telehealth appointments are available for follow-ups, results, prescription renewals and many minor illnesses." },

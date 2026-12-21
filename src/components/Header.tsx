@@ -49,13 +49,13 @@ export function Header() {
     <header className="sticky top-0 z-50">
       <div className="bg-ink text-white/80">
         <div className="container-x flex h-9 items-center justify-between text-xs">
-          <p className="hidden sm:block">Open today 08:00 – 20:00 · Tunalı Hilmi Cd. 88, Çankaya</p>
+          <p className="hidden sm:block">Open today 08:00 – 20:00 · Çankaya, Ankara</p>
           <div className="flex w-full items-center justify-between gap-5 sm:w-auto">
             <Link href="/emergency" className="inline-flex items-center gap-1.5 font-semibold text-[#ff8a75] hover:text-white">
               <Siren className="h-3.5 w-3.5" aria-hidden="true" /> Emergency? Call 112
             </Link>
-            <a href="tel:+903125550142" className="inline-flex items-center gap-1.5 hover:text-white">
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> +90 312 555 0142
+            <a href="tel:+900000000000" className="inline-flex items-center gap-1.5 hover:text-white">
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> +90 000 000 00 00
             </a>
           </div>
         </div>

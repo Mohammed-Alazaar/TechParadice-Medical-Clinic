@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
 const SESSION_COOKIE = "__Host-aster_session";
+const STAFF_COOKIE = "__Host-aster_staff";
 
 function buildCsp(nonce: string) {
   const isDev = process.env.NODE_ENV === "development";
@@ -26,15 +27,15 @@ function buildCsp(nonce: string) {
     .join("; ");
 }
 
-async function hasValidSession(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
+async function hasValidSession(req: NextRequest, cookie = SESSION_COOKIE, audience = "aster-portal") {
+  const token = req.cookies.get(cookie)?.value;
   const secret = process.env.SESSION_SECRET;
   if (!token || !secret) return false;
   try {
     await jwtVerify(token, new TextEncoder().encode(secret), {
       algorithms: ["HS256"],
       issuer: "aster-clinic",
-      audience: "aster-portal",
+      audience,
     });
     return true;
   } catch {
@@ -51,6 +52,12 @@ export async function proxy(request: NextRequest) {
     const authed = await hasValidSession(request);
     if (pathname === "/portal/login" && authed) return NextResponse.redirect(new URL("/portal", request.url));
     if (pathname !== "/portal/login" && !authed) return NextResponse.redirect(new URL("/portal/login", request.url));
+  }
+
+  if (pathname.startsWith("/staff")) {
+    const authed = await hasValidSession(request, STAFF_COOKIE, "aster-staff");
+    if (pathname === "/staff/login" && authed) return NextResponse.redirect(new URL("/staff", request.url));
+    if (pathname !== "/staff/login" && !authed) return NextResponse.redirect(new URL("/staff/login", request.url));
   }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");

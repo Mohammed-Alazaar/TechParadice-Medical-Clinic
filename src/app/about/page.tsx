@@ -13,7 +13,7 @@ const values = [
 ];
 
 const timeline = [
-  { y: "2009", t: "Founded", b: "Dr. Elif Arslan opens a two-room family practice on Tunalı Hilmi." },
+  { y: "2009", t: "Founded", b: "Dr. Elif Arslan opens a two-room family practice in Çankaya." },
   { y: "2014", t: "Specialists join", b: "Cardiology, pediatrics and women's health move in under one roof." },
   { y: "2018", t: "In-house lab", b: "Same-day blood tests and imaging, results to patients within 24 hours." },
   { y: "2021", t: "Telehealth", b: "Secure video visits launch, now 1 in 5 of all appointments." },
@@ -47,7 +47,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="container-x py-20">
-        <SectionHead eyebrow="Our story" title="Seventeen years on Tunalı Hilmi." />
+        <SectionHead eyebrow="Our story" title="Seventeen years in Çankaya." />
         <ol className="relative border-l border-ink/15 pl-8">
           {timeline.map((e) => (
             <li key={e.y} className="relative pb-10 last:pb-0">

@@ -42,7 +42,7 @@ export default function EmergencyPage() {
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <div className="rounded-3xl bg-ink p-8 text-white"><h2 className="text-2xl font-bold">Urgent care hours</h2><dl className="mt-5 space-y-2 text-white/75"><div className="flex justify-between"><dt>Mon–Fri</dt><dd>08:00 – 20:00</dd></div><div className="flex justify-between"><dt>Saturday</dt><dd>09:00 – 17:00</dd></div><div className="flex justify-between"><dt>Sunday</dt><dd>10:00 – 16:00</dd></div></dl></div>
-          <div className="card p-8"><h2 className="text-2xl font-bold">Not sure?</h2><p className="mt-2 text-ink-soft">Call our nurse line on <a href="tel:+903125550142" className="font-semibold text-brand">+90 312 555 0142</a>. A nurse will tell you where to go.</p><Link href="/book" className="btn-primary mt-6">Book an appointment</Link></div>
+          <div className="card p-8"><h2 className="text-2xl font-bold">Not sure?</h2><p className="mt-2 text-ink-soft">Call our nurse line on <a href="tel:+900000000000" className="font-semibold text-brand">+90 000 000 00 00</a>. A nurse will tell you where to go.</p><Link href="/book" className="btn-primary mt-6">Book an appointment</Link></div>
         </div>
       </section>
     </>

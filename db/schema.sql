@@ -106,3 +106,22 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS audit_log_created_idx ON audit_log (created_at DESC);
+
+-- Staff (doctors and administrators) for the internal dashboards
+CREATE TABLE IF NOT EXISTS staff (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  email         citext UNIQUE NOT NULL,
+  password_hash text NOT NULL,
+  name          text NOT NULL,
+  role          text NOT NULL CHECK (role IN ('doctor','admin')),
+  doctor_slug   text,
+  failed_logins int NOT NULL DEFAULT 0,
+  locked_until  timestamptz,
+  last_login_at timestamptz,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  CHECK (role = 'admin' OR doctor_slug IS NOT NULL)
+);
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','read','resolved'));
+ALTER TABLE job_applications ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','reviewing','rejected','hired'));
+ALTER TABLE appointments ADD COLUMN IF NOT EXISTS updated_at timestamptz;
+ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS staff_id uuid;

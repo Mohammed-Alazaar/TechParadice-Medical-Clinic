@@ -72,3 +72,49 @@ export async function optionalSession() {
   const store = await cookies();
   return decrypt(store.get(SESSION_COOKIE)?.value);
 }
+
+/* ------------------------------------------------------------------ */
+/* Staff sessions: separate cookie, audience and lifetime from patients */
+/* ------------------------------------------------------------------ */
+
+export const STAFF_COOKIE = "__Host-aster_staff";
+const STAFF_TTL_SECONDS = 60 * 60; // 1 hour
+
+export type StaffSession = { sub: string; name: string; role: "doctor" | "admin"; doctor: string | null };
+
+export async function createStaffSession(payload: StaffSession) {
+  const token = await new SignJWT({ ...payload })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setIssuedAt()
+    .setIssuer("aster-clinic")
+    .setAudience("aster-staff")
+    .setExpirationTime(`${STAFF_TTL_SECONDS}s`)
+    .sign(secretKey());
+  const store = await cookies();
+  store.set(STAFF_COOKIE, token, { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: STAFF_TTL_SECONDS, priority: "high" });
+}
+
+export async function deleteStaffSession() {
+  (await cookies()).delete(STAFF_COOKIE);
+}
+
+export async function optionalStaffSession() {
+  const token = (await cookies()).get(STAFF_COOKIE)?.value;
+  if (!token) return null;
+  try {
+    const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"], issuer: "aster-clinic", audience: "aster-staff" });
+    const p = payload as unknown as StaffSession;
+    if (p.role !== "doctor" && p.role !== "admin") return null;
+    return p;
+  } catch {
+    return null;
+  }
+}
+
+/** Authoritative check for staff pages and actions. Optionally require the admin role. */
+export const verifyStaff = cache(async (requireAdmin = false) => {
+  const s = await optionalStaffSession();
+  if (!s?.sub) redirect("/staff/login");
+  if (requireAdmin && s.role !== "admin") redirect("/staff");
+  return s;
+});

@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <div className="flex justify-between"><dt className="text-white/60">Video available</dt><dd>{["telehealth", "family-medicine", "neurology", "dermatology"].includes(service.slug) ? "Yes" : "Follow-ups"}</dd></div>
             </dl>
             <Link href={`/book?service=${service.slug}`} className="btn mt-8 w-full bg-mint text-ink hover:bg-white">Choose a time</Link>
-            <a href="tel:+903125550142" className="mt-3 block text-center text-sm text-white/60 hover:text-white">or call +90 312 555 0142</a>
+            <a href="tel:+900000000000" className="mt-3 block text-center text-sm text-white/60 hover:text-white">or call +90 000 000 00 00</a>
           </div>
         </aside>
       </section>

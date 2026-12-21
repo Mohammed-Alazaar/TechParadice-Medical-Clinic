@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       {
         // Patient portal pages must never be cached by browsers or proxies.
-        source: "/portal/:path*",
+        source: "/(portal|staff)/:path*",
         headers: [
           { key: "Cache-Control", value: "no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
