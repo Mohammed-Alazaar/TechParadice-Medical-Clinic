@@ -2,6 +2,8 @@
 
 A complete, production-grade website for a multi-specialty medical clinic, designed and built by **[TechParadice](https://techparadice.com)** as a portfolio project.
 
+**Live site:** https://techparadice-medical-clinic.vercel.app
+
 > Aster Medical Clinic is fictional. All doctors, patients and data are demo content.
 
 ## Highlights
