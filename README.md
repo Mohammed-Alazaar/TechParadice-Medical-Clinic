@@ -52,3 +52,19 @@ src/lib/            data, db client, session, validation, security helpers
 ---
 
 Designed & built by Tech/Paradice · Your digital world, built.
+
+## Staff dashboards
+
+`/staff/login` signs staff into a separate, role-based area (own cookie `__Host-aster_staff`, 60-minute JWT, audience `aster-staff`).
+
+| Role | Sees |
+| --- | --- |
+| Doctor | Today's schedule, their own appointments plus unassigned bookings in their specialty (assign, complete, no-show, cancel), their patients |
+| Admin | Clinic-wide stats, every appointment, all patients, contact messages, job applications, newsletter subscribers, staff accounts (unlock), security audit log |
+
+Scope is enforced in SQL for every query and every server action, not only in the UI.
+
+Demo accounts (fictional data only):
+
+- Doctor: `elif.arslan@asterclinic.example` / `AsterDoctor!2026`
+- Admin: `admin@asterclinic.example` / `AsterAdmin!2026`

@@ -32,3 +32,10 @@ Health data deserves the highest standard. This project implements:
 
 ## Reporting a vulnerability
 See `/.well-known/security.txt` or the `/security` page.
+
+## Staff area
+
+- Separate session cookie and JWT audience from the patient portal, so a patient token can never open `/staff`.
+- Role checks run on the server (`verifyStaff(requireAdmin)`) in every page and every server action; doctor queries are filtered by doctor and specialty in SQL.
+- Same lockout, rate limiting, constant-time login and audit logging as the patient portal. Admins can review the audit log and unlock accounts.
+- All staff pages are `no-store` and `noindex`.

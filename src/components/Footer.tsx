@@ -81,6 +81,7 @@ export function Footer() {
             <li><Link href="/terms" className="hover:text-mint">Terms</Link></li>
             <li><Link href="/accessibility" className="hover:text-mint">Accessibility</Link></li>
             <li><Link href="/security" className="hover:text-mint">Security</Link></li>
+            <li><Link href="/staff/login" className="hover:text-mint">Staff login</Link></li>
           </ul>
           <p>
             Designed & built by{" "}

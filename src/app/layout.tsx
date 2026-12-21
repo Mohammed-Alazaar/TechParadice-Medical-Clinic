@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/ui";
 import { clinic } from "@/lib/data";
 import { getNonce } from "@/lib/nonce";
@@ -34,12 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${figtree.variable} ${jakarta.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer />
+        {children}
         <JsonLd
           nonce={nonce}
           data={{
