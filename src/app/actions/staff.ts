@@ -43,7 +43,7 @@ export async function staffLogin(_prev: FormState, form: FormData): Promise<Form
   }
   await recordStaffLogin(staff.id);
   await audit("staff_login_success", ip, undefined, staff.id);
-  await createStaffSession({ sub: staff.id, name: staff.name, role: staff.role, doctor: staff.doctor_slug });
+  await createStaffSession({ sub: staff.id, name: staff.name, role: staff.role, doctor: staff.doctor_slug, service: staff.service_slug });
   redirect("/staff");
 }
 
@@ -67,7 +67,7 @@ export async function setAppointmentStatus(form: FormData) {
   if (!parsed.success) return;
   const { id, status } = parsed.data;
   const isAdmin = s.role === "admin";
-  const svc = serviceOf(s.doctor);
+  const svc = serviceOf(s.doctor, s.service);
   const rows = await sql`
     UPDATE appointments SET status = ${status}, updated_at = now()
     WHERE id = ${id} AND (${isAdmin} OR doctor_slug = ${s.doctor} OR (doctor_slug IS NULL AND service_slug = ${svc}))
@@ -84,7 +84,7 @@ export async function claimAppointment(form: FormData) {
   const id = z.uuid().safeParse(form.get("id"));
   if (!id.success) return;
   await sql`UPDATE appointments SET doctor_slug = ${s.doctor}, updated_at = now()
-            WHERE id = ${id.data} AND doctor_slug IS NULL AND service_slug = ${serviceOf(s.doctor)}`;
+            WHERE id = ${id.data} AND doctor_slug IS NULL AND service_slug = ${serviceOf(s.doctor, s.service)}`;
   revalidatePath("/staff");
 }
 

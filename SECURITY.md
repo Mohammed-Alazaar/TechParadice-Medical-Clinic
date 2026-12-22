@@ -39,3 +39,12 @@ See `/.well-known/security.txt` or the `/security` page.
 - Role checks run on the server (`verifyStaff(requireAdmin)`) in every page and every server action; doctor queries are filtered by doctor and specialty in SQL.
 - Same lockout, rate limiting, constant-time login and audit logging as the patient portal. Admins can review the audit log and unlock accounts.
 - All staff pages are `no-store` and `noindex`.
+
+## Clinical records
+
+- **Access rule in SQL:** a doctor can open a patient file only if they are on its care team or the patient is booked with them. Admins can open every file. Each page, server action, file download and export checks this.
+- **Instant revocation:** each staff request re-reads the account from the database, so removing a doctor or changing a role takes effect at their next click. Their notes and uploads are not deleted.
+- **Private files:** PDFs live in the database and are only served by an access-checked route. The route always sends them as `attachment`, with `nosniff`, `no-store` and a locked-down CSP.
+- **Upload checks:** the server checks the file's real PDF signature, not just its name or the type the browser reports. Files over 4 MB are refused before they are read. Each upload is stored with a SHA-256 hash, and uploads are rate-limited.
+- **Patients see only what is shared with them:** internal notes are never shown to patients, and doctors choose what goes into the portal. Unknown and forbidden file ids return the same 404.
+- **Exports:** CSV exports guard against spreadsheet formula injection. Every record view, report, export, upload and download is written to the audit log.

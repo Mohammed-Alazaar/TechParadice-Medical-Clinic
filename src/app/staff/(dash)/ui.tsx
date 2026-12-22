@@ -1,6 +1,7 @@
 import { getDoctor, getService } from "@/lib/data";
 import type { ApptRow } from "@/lib/staff";
 import { claimAppointment, setAppointmentStatus } from "@/app/actions/staff";
+import { fileFromAppointment } from "@/app/actions/records";
 
 export const tz = "Europe/Istanbul";
 export const fmtTime = (d: string) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
@@ -64,6 +65,10 @@ function StatusButton({ id, status, label, className }: { id: string; status: st
 export function AppointmentActions({ a, canClaim }: { a: ApptRow; canClaim: boolean }) {
   return (
     <div className="flex flex-wrap gap-1.5">
+      <form action={fileFromAppointment}>
+        <input type="hidden" name="id" value={a.id} />
+        <button type="submit" className="rounded-full border border-brand/40 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-brand-soft">Open file</button>
+      </form>
       {canClaim && !a.doctor_slug && a.status === "confirmed" && (
         <form action={claimAppointment}>
           <input type="hidden" name="id" value={a.id} />

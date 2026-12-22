@@ -4,13 +4,13 @@ import { doctors } from "./data";
 import type { StaffSession } from "./session";
 
 export type StaffAuth = {
-  id: string; name: string; role: "doctor" | "admin"; doctor_slug: string | null;
+  id: string; name: string; role: "doctor" | "admin"; doctor_slug: string | null; service_slug: string | null;
   password_hash: string; locked_until: string | null;
 };
 
 export async function findStaffForLogin(email: string) {
   const rows = (await sql`
-    SELECT id, name, role, doctor_slug, password_hash, locked_until FROM staff WHERE email = ${email} LIMIT 1
+    SELECT id, name, role, doctor_slug, service_slug, password_hash, locked_until FROM staff WHERE email = ${email} AND active LIMIT 1
   `) as StaffAuth[];
   return rows[0] ?? null;
 }
@@ -27,8 +27,8 @@ export async function recordStaffLogin(id: string) {
 }
 
 /** The service a doctor belongs to, so they also see "first available" bookings for it. */
-export function serviceOf(doctorSlug: string | null) {
-  return doctors.find((d) => d.slug === doctorSlug)?.serviceSlug ?? null;
+export function serviceOf(doctorSlug: string | null, stored?: string | null) {
+  return stored ?? doctors.find((d) => d.slug === doctorSlug)?.serviceSlug ?? null;
 }
 
 export type ApptRow = {
@@ -44,7 +44,7 @@ export type ApptRow = {
 export async function listAppointments(s: StaffSession, opts: { range: "today" | "upcoming" | "past" | "all"; status?: string; q?: string }) {
   const isAdmin = s.role === "admin";
   const doc = s.doctor;
-  const svc = serviceOf(doc);
+  const svc = serviceOf(doc, s.service);
   const q = opts.q ? `%${opts.q.replace(/[%_\\]/g, (m) => "\\" + m)}%` : null;
   const status = opts.status && ["confirmed", "cancelled", "completed", "no-show"].includes(opts.status) ? opts.status : null;
   return (await sql`
@@ -65,7 +65,7 @@ export async function listAppointments(s: StaffSession, opts: { range: "today" |
 export async function listPatients(s: StaffSession, q?: string) {
   const isAdmin = s.role === "admin";
   const doc = s.doctor;
-  const svc = serviceOf(doc);
+  const svc = serviceOf(doc, s.service);
   const like = q ? `%${q.replace(/[%_\\]/g, (m) => "\\" + m)}%` : null;
   return (await sql`
     SELECT lower(email::text) AS email, max(first_name) AS first_name, max(last_name) AS last_name, max(phone) AS phone,
@@ -85,7 +85,7 @@ export async function listPatients(s: StaffSession, q?: string) {
 export async function stats(s: StaffSession) {
   const isAdmin = s.role === "admin";
   const doc = s.doctor;
-  const svc = serviceOf(doc);
+  const svc = serviceOf(doc, s.service);
   const [a] = (await sql`
     SELECT
       count(*) FILTER (WHERE (starts_at AT TIME ZONE 'Europe/Istanbul')::date = (now() AT TIME ZONE 'Europe/Istanbul')::date AND status <> 'cancelled')::int AS today,
@@ -137,6 +137,6 @@ export async function listStaff() {
     { id: string; name: string; email: string; role: string; doctor_slug: string | null; last_login_at: string | null; locked_until: string | null }[];
 }
 export async function listAudit() {
-  return (await sql`SELECT id, event, patient_id, staff_id, ip_hash, created_at FROM audit_log ORDER BY created_at DESC LIMIT 100`) as
+  return (await sql`SELECT id, event, patient_id, staff_id, ip_hash, created_at FROM audit_log ORDER BY created_at DESC LIMIT 200`) as
     { id: number; event: string; patient_id: string | null; staff_id: string | null; ip_hash: string | null; created_at: string }[];
 }

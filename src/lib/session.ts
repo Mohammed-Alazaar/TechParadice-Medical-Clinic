@@ -80,7 +80,7 @@ export async function optionalSession() {
 export const STAFF_COOKIE = "__Host-aster_staff";
 const STAFF_TTL_SECONDS = 60 * 60; // 1 hour
 
-export type StaffSession = { sub: string; name: string; role: "doctor" | "admin"; doctor: string | null };
+export type StaffSession = { sub: string; name: string; role: "doctor" | "admin"; doctor: string | null; service?: string | null };
 
 export async function createStaffSession(payload: StaffSession) {
   const token = await new SignJWT({ ...payload })
@@ -111,10 +111,25 @@ export async function optionalStaffSession() {
   }
 }
 
-/** Authoritative check for staff pages and actions. Optionally require the admin role. */
-export const verifyStaff = cache(async (requireAdmin = false) => {
+/**
+ * Authoritative check for staff pages, actions and file routes. Besides the signed token, it
+ * re-reads the account from the database on every request, so a deactivated doctor or a role
+ * change takes effect immediately instead of when the token expires.
+ */
+export const currentStaff = cache(async (): Promise<StaffSession | null> => {
   const s = await optionalStaffSession();
-  if (!s?.sub) redirect("/staff/login");
+  if (!s?.sub) return null;
+  const { sql } = await import("./db");
+  const rows = (await sql`SELECT name, role, doctor_slug, service_slug FROM staff WHERE id = ${s.sub} AND active LIMIT 1`) as
+    { name: string; role: "doctor" | "admin"; doctor_slug: string | null; service_slug: string | null }[];
+  const r = rows[0];
+  if (!r) return null;
+  return { sub: s.sub, name: r.name, role: r.role, doctor: r.doctor_slug, service: r.service_slug };
+});
+
+export const verifyStaff = cache(async (requireAdmin = false) => {
+  const s = await currentStaff();
+  if (!s) redirect("/staff/login");
   if (requireAdmin && s.role !== "admin") redirect("/staff");
   return s;
 });

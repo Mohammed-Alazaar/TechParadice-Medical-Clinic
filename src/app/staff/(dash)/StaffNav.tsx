@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, FileUser, LayoutDashboard, Mail, Newspaper, ShieldCheck, Users } from "lucide-react";
+import { CalendarDays, FileUser, LayoutDashboard, Mail, Newspaper, ShieldCheck, UserCog, Users } from "lucide-react";
 
 const items = [
   { href: "/staff", label: "Overview", icon: LayoutDashboard, admin: false },
   { href: "/staff/appointments", label: "Appointments", icon: CalendarDays, admin: false },
   { href: "/staff/patients", label: "Patients", icon: Users, admin: false },
+  { href: "/staff/team", label: "Doctors & staff", icon: UserCog, admin: true },
   { href: "/staff/messages", label: "Messages", icon: Mail, admin: true },
   { href: "/staff/applications", label: "Job applications", icon: FileUser, admin: true },
   { href: "/staff/subscribers", label: "Subscribers", icon: Newspaper, admin: true },
-  { href: "/staff/security", label: "Staff & security", icon: ShieldCheck, admin: true },
+  { href: "/staff/security", label: "Security log", icon: ShieldCheck, admin: true },
 ];
 
 export function StaffNav({ role, mobile = false }: { role: "doctor" | "admin"; mobile?: boolean }) {

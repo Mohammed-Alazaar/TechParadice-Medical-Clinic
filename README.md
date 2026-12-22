@@ -59,8 +59,9 @@ Designed & built by Tech/Paradice · Your digital world, built.
 
 | Role | Sees |
 | --- | --- |
-| Doctor | Today's schedule, their own appointments plus unassigned bookings in their specialty (assign, complete, no-show, cancel), their patients |
-| Admin | Clinic-wide stats, every appointment, all patients, contact messages, job applications, newsletter subscribers, staff accounts (unlock), security audit log |
+| Doctor | Today's schedule and bookings; patient files for their care team (create patients, clinical notes, prescriptions, lab values, PDF result uploads, share or hide items from the patient); printable patient report; CSV/JSON exports |
+| Admin | Everything a doctor can do for every patient, plus clinic-wide stats, assigning doctors to patients, adding/removing doctors and admins, password resets, messages, job applications, subscribers and the security log |
+| Patient (portal) | Upcoming visits, visit history, notes their doctor shared, current and past medicines, lab values, PDF results to download, and a full download of their own record |
 
 Scope is enforced in SQL for every query and every server action, not only in the UI.
 
@@ -68,3 +69,8 @@ Demo accounts (fictional data only):
 
 - Doctor: `elif.arslan@asterclinic.example` / `AsterDoctor!2026`
 - Admin: `admin@asterclinic.example` / `AsterAdmin!2026`
+
+### Clinical records
+
+- Database changes: `db/migrations-002-records.sql`, demo data: `db/seed-002-records.sql`.
+- PDFs are stored in Postgres (`documents.content`), never in public storage. Uploads go to `POST /api/staff/documents`, downloads to `GET /api/files/:id`, and both check access on every request.

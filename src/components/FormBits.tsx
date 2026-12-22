@@ -63,13 +63,15 @@ export function fieldValue(state: FormState, name: string) {
 
 export function Field({
   label, name, state, type = "text", required, autoComplete, placeholder, hint, as, rows, maxLength, children, className = "",
+  idPrefix = "f", defaultValue, min, max,
 }: {
   label: string; name: string; state: FormState; type?: string; required?: boolean; autoComplete?: string; placeholder?: string;
   hint?: string; as?: "textarea" | "select"; rows?: number; maxLength?: number; children?: React.ReactNode; className?: string;
+  idPrefix?: string; defaultValue?: string; min?: string | number; max?: string | number;
 }) {
   const err = fieldError(state, name);
-  const val = fieldValue(state, name);
-  const id = `f-${name}`;
+  const val = fieldValue(state, name) ?? defaultValue;
+  const id = `${idPrefix}-${name}`;
   const describedBy = [hint ? `${id}-hint` : "", err ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
   const common = {
     id, name, required, "aria-invalid": err ? true : undefined, "aria-describedby": describedBy, className: "field",
@@ -84,7 +86,7 @@ export function Field({
       ) : as === "select" ? (
         <select {...common} defaultValue={val ?? ""} key={val}>{children}</select>
       ) : (
-        <input {...common} type={type} autoComplete={autoComplete} placeholder={placeholder} maxLength={maxLength} defaultValue={val} key={val} />
+        <input {...common} type={type} min={min} max={max} autoComplete={autoComplete} placeholder={placeholder} maxLength={maxLength} defaultValue={val} key={val} />
       )}
       {hint && !err ? <p id={`${id}-hint`} className="mt-1.5 text-xs text-mist">{hint}</p> : null}
       {err ? <p id={`${id}-err`} className="field-error">{err}</p> : null}
